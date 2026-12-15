@@ -29,12 +29,14 @@ public class VmService : IDisposable
 
     public async Task<VmSession> StartAsync()
     {
+        var workDir = _configuration["VmSettings:WorkingDirectory"] ?? "/tmp/vm-workspace";
+        
         lock (_lock)
         {
             if (IsRunning)
                 throw new InvalidOperationException("ВМ уже запущена");
 
-            var workDir = _configuration["VmSettings:WorkingDirectory"] ?? "/tmp/vm-workspace";
+            
             if (!Directory.Exists(workDir))
                 Directory.CreateDirectory(workDir);
 

@@ -1,4 +1,5 @@
 @page "/practice"
+@rendermode InteractiveServer
 @using StartDevOps.Services
 @inject VmService VmService
 @inject TerminalService TerminalService
@@ -16,7 +17,7 @@
             <span>@GetStatusText()</span>
         </div>
 
-        @if (_timeRemaining > 0 && VmService.IsRunning)
+        @if (_timeRemaining > TimeSpan.Zero && VmService.IsRunning)
         {
             <div class="vm-timer">
                 <i class="fas fa-clock"></i>
@@ -104,18 +105,18 @@
         <div class="quick-commands">
             <h3><i class="fas fa-bolt"></i> Быстрые команды</h3>
             <div class="command-chips">
-                <button class="chip" @onclick="() => QuickCommand('ls -la')">ls -la</button>
-                <button class="chip" @onclick="() => QuickCommand('pwd')">pwd</button>
-                <button class="chip" @onclick="() => QuickCommand('whoami')">whoami</button>
-                <button class="chip" @onclick="() => QuickCommand('uname -a')">uname -a</button>
-                <button class="chip" @onclick="() => QuickCommand('cat /etc/os-release')">cat /etc/os-release</button>
-                <button class="chip" @onclick="() => QuickCommand('df -h')">df -h</button>
-                <button class="chip" @onclick="() => QuickCommand('free -m')">free -m</button>
-                <button class="chip" @onclick="() => QuickCommand('ps aux')">ps aux</button>
-                <button class="chip" @onclick="() => QuickCommand('ip addr')">ip addr</button>
-                <button class="chip" @onclick="() => QuickCommand('top -bn1 | head -20')">top</button>
-                <button class="chip" @onclick="() => QuickCommand('systemctl list-units --type=service')">systemctl</button>
-                <button class="chip" @onclick="() => QuickCommand('echo hello > test.txt && cat test.txt')">echo & cat</button>
+                <button class="chip" @onclick='() => QuickCommand("ls -la")'>ls -la</button>
+                <button class="chip" @onclick='() => QuickCommand("pwd")'>pwd</button>
+                <button class="chip" @onclick='() => QuickCommand("whoami")'>whoami</button>
+                <button class="chip" @onclick='() => QuickCommand("uname -a")'>uname -a</button>
+                <button class="chip" @onclick='() => QuickCommand("cat /etc/os-release")'>cat /etc/os-release</button>
+                <button class="chip" @onclick='() => QuickCommand("df -h")'>df -h</button>
+                <button class="chip" @onclick='() => QuickCommand("free -m")'>free -m</button>
+                <button class="chip" @onclick='() => QuickCommand("ps aux")'>ps aux</button>
+                <button class="chip" @onclick='() => QuickCommand("ip addr")'>ip addr</button>
+                <button class="chip" @onclick='() => QuickCommand("top -bn1 | head -20")'>top</button>
+                <button class="chip" @onclick='() => QuickCommand("systemctl list-units --type=service")'>systemctl</button>
+                <button class="chip" @onclick='() => QuickCommand("echo hello > test.txt && cat test.txt")'>echo &amp; cat</button>
             </div>
         </div>
     }
